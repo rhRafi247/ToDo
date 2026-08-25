@@ -196,8 +196,9 @@ a {
    -------------------------------------------------------------------------- */
 .app-container {
   max-width: 1280px;
+  width: 100%;
   margin: 0 auto;
-  padding: 0 1.5rem 4rem 1.5rem;
+  padding: 0 max(1.5rem, env(safe-area-inset-left)) 4rem max(1.5rem, env(safe-area-inset-right));
   display: flex;
   flex-direction: column;
   min-height: 100vh;
@@ -826,7 +827,7 @@ a {
 
 .tasks-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
   gap: 1.25rem;
 }
 
@@ -1222,6 +1223,7 @@ a {
 .modal-card {
   width: 100%;
   max-width: 540px;
+  max-height: calc(100dvh - 2rem);
   background: var(--bg-surface);
   border: 1px solid var(--border-card);
   border-radius: var(--radius-xl);
@@ -1229,6 +1231,8 @@ a {
   transform: scale(0.94) translateY(10px);
   transition: transform var(--transition-slow);
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
 .modal-card-sm {
@@ -1246,6 +1250,7 @@ a {
   padding: 1.25rem 1.5rem;
   border-bottom: 1px solid var(--border-subtle);
   background: var(--bg-card);
+  flex-shrink: 0;
 }
 
 .modal-header-title-group {
@@ -1300,6 +1305,9 @@ a {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  flex: 1;
 }
 
 .form-group {
@@ -1502,6 +1510,7 @@ a {
   padding: 1.25rem 1.5rem;
   background: var(--bg-card);
   border-top: 1px solid var(--border-subtle);
+  flex-shrink: 0;
 }
 
 /* Delete / Clear Confirmation Dialog Body */
@@ -1511,6 +1520,9 @@ a {
   flex-direction: column;
   align-items: center;
   text-align: center;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  flex: 1;
 }
 
 .danger-icon-wrapper {
@@ -1730,75 +1742,497 @@ a {
   color: var(--text-secondary);
 }
 
-/* --------------------------------------------------------------------------
-   13. Responsive Media Queries
-   -------------------------------------------------------------------------- */
-@media (max-width: 1024px) {
+/* ==========================================================================
+   13. Comprehensive Multi-Device Responsive Architecture
+   ========================================================================== */
+
+/* --- Large Desktops & Laptops (Max 1200px) --- */
+@media (max-width: 1200px) {
   .stats-grid {
     grid-template-columns: repeat(3, 1fr);
   }
 }
 
-@media (max-width: 768px) {
+/* --- Tablets Landscape & Small Laptops (Max 1024px) --- */
+@media (max-width: 1024px) {
   .app-container {
-    padding: 0 1rem 3rem 1rem;
-  }
-
-  .header-inner {
-    padding: 0.75rem 1rem;
+    padding: 0 max(1.25rem, env(safe-area-inset-left)) 3.5rem max(1.25rem, env(safe-area-inset-right));
   }
 
   .shortcuts-hint {
     display: none;
   }
 
-  #openAddTaskBtn {
-    display: none;
+  .stats-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.875rem;
   }
 
-  .mobile-fab-btn {
-    display: flex;
+  .tasks-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: 1rem;
   }
+}
 
+/* --- Tablets Portrait & Large Mobile Devices (Max 860px) --- */
+@media (max-width: 860px) {
   .stats-grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 0.875rem;
+  }
+
+  /* 5th stat card spans 2 columns to keep balanced 2-column layout */
+  .stat-card:last-child {
+    grid-column: span 2;
   }
 
   .controls-container {
     flex-direction: column;
     align-items: stretch;
+    gap: 0.875rem;
   }
 
   .search-box {
     max-width: 100%;
+    width: 100%;
   }
 
   .sort-actions-group {
+    width: 100%;
     justify-content: space-between;
   }
 
-  .tasks-grid {
-    grid-template-columns: 1fr;
+  .sort-wrapper {
+    flex: 1;
   }
 
-  .toast-container {
-    left: 1rem;
-    right: 1rem;
-    bottom: 5.5rem;
-    max-width: 100%;
+  .sort-select {
+    width: 100%;
   }
 }
 
-@media (max-width: 480px) {
-  .stats-grid {
-    grid-template-columns: 1fr;
+/* --- Tablets & Mobile Devices (Max 768px) --- */
+@media (max-width: 768px) {
+  .app-container {
+    padding: 0 max(1rem, env(safe-area-inset-left)) 5.5rem max(1rem, env(safe-area-inset-right));
+  }
+
+  .app-header {
+    position: sticky;
+    top: 0.5rem;
+    margin-top: 0.5rem;
+    margin-bottom: 1.5rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .header-inner {
+    padding: 0.75rem 1rem;
+    gap: 0.65rem;
+  }
+
+  .brand-icon {
+    width: 38px;
+    height: 38px;
   }
 
   .brand-title {
     font-size: 1.15rem;
   }
 
+  .brand-subtitle {
+    font-size: 0.7rem;
+  }
+
+  /* Hide Header Add Task button and enable Floating Action Button (FAB) */
+  #openAddTaskBtn {
+    display: none;
+  }
+
+  .mobile-fab-btn {
+    display: flex;
+    bottom: calc(1.5rem + env(safe-area-inset-bottom));
+    right: calc(1.5rem + env(safe-area-inset-right));
+  }
+
+  /* Compact button styling on mobile header */
+  #clearCompletedBtn .btn-text,
+  #deleteAllBtn .btn-text {
+    display: none;
+  }
+
+  #clearCompletedBtn,
+  #deleteAllBtn {
+    padding: 0.45rem 0.65rem;
+    gap: 0.35rem;
+  }
+
+  .tasks-grid {
+    grid-template-columns: 1fr;
+    gap: 0.875rem;
+  }
+
+  .filters-bar {
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 0.5rem;
+  }
+
+  .filter-pill {
+    scroll-snap-align: start;
+    flex-shrink: 0;
+  }
+
+  .toast-container {
+    left: 1rem;
+    right: 1rem;
+    bottom: calc(5.5rem + env(safe-area-inset-bottom));
+    max-width: calc(100% - 2rem);
+    margin: 0 auto;
+  }
+
+  .modal-backdrop {
+    padding: max(0.75rem, env(safe-area-inset-top)) max(0.75rem, env(safe-area-inset-right)) max(0.75rem, env(safe-area-inset-bottom)) max(0.75rem, env(safe-area-inset-left));
+  }
+
+  .modal-card {
+    border-radius: var(--radius-lg);
+    max-height: calc(100dvh - 1.5rem);
+  }
+}
+
+/* --- Mobile Devices (Max 540px) --- */
+@media (max-width: 540px) {
+  .app-container {
+    padding: 0 max(0.75rem, env(safe-area-inset-left)) 5.75rem max(0.75rem, env(safe-area-inset-right));
+  }
+
+  .header-inner {
+    padding: 0.625rem 0.75rem;
+    gap: 0.5rem;
+  }
+
+  .brand-group {
+    gap: 0.65rem;
+  }
+
+  .brand-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .brand-title {
+    font-size: 1.05rem;
+  }
+
+  .brand-subtitle {
+    display: none;
+  }
+
+  .header-actions {
+    gap: 0.4rem;
+  }
+
+  .btn-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  /* Prevent iOS zoom on input focus by ensuring >= 16px font size */
+  .search-box input,
+  .form-input,
+  .form-textarea,
+  .sort-select {
+    font-size: 16px;
+  }
+
+  .search-kbd-hint {
+    display: none;
+  }
+
+  .search-box input {
+    padding: 0.7rem 2.25rem 0.7rem 2.5rem;
+  }
+
+  /* Mobile Dashboard Stat Cards */
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.55rem;
+  }
+
+  .stat-card {
+    padding: 0.85rem 0.75rem;
+    border-radius: var(--radius-md);
+    gap: 0.5rem;
+  }
+
+  .stat-icon-wrapper {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-sm);
+  }
+
+  .stat-icon-wrapper svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .stat-value {
+    font-size: 1.45rem;
+  }
+
+  .stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.02em;
+  }
+
+  .stat-subtext {
+    font-size: 0.65rem;
+  }
+
+  .stat-percentage {
+    font-size: 0.7rem;
+  }
+
+  /* Mobile Task Cards */
+  .task-card {
+    padding: 1rem 0.875rem;
+    gap: 0.75rem;
+    border-radius: var(--radius-md);
+  }
+
+  .task-card::before {
+    top: 10px;
+    bottom: 10px;
+    width: 3px;
+  }
+
+  .task-title {
+    font-size: 0.95rem;
+  }
+
+  .task-desc {
+    font-size: 0.8rem;
+  }
+
+  .card-footer {
+    padding-top: 0.6rem;
+  }
+
+  .card-deadline-info {
+    font-size: 0.725rem;
+  }
+
+  .action-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  /* Modal Form Controls on Mobile */
+  .modal-header {
+    padding: 0.875rem 1rem;
+  }
+
+  .modal-header-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .modal-title {
+    font-size: 1.05rem;
+  }
+
+  .modal-form {
+    padding: 1rem 0.875rem;
+    gap: 1rem;
+  }
+
   .priority-selector-grid {
     grid-template-columns: 1fr;
+    gap: 0.45rem;
+  }
+
+  .priority-option-card {
+    flex-direction: row;
+    align-items: center;
+    padding: 0.6rem 0.85rem;
+    gap: 0.75rem;
+  }
+
+  .priority-indicator-dot {
+    margin-bottom: 0;
+    width: 10px;
+    height: 10px;
+  }
+
+  .priority-option-text {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .priority-option-card .check-icon {
+    top: 50%;
+    transform: translateY(-50%) scale(0.5);
+  }
+
+  .option-low input:checked ~ .priority-option-card .check-icon,
+  .option-medium input:checked ~ .priority-option-card .check-icon,
+  .option-high input:checked ~ .priority-option-card .check-icon {
+    transform: translateY(-50%) scale(1);
+  }
+
+  .date-preset-pills {
+    gap: 0.35rem;
+  }
+
+  .preset-pill {
+    padding: 0.3rem 0.55rem;
+    font-size: 0.725rem;
+    min-height: 32px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .modal-footer {
+    padding: 0.875rem 1rem;
+  }
+
+  .modal-footer .btn {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .delete-dialog-body {
+    padding: 1.5rem 1rem 1rem 1rem;
+  }
+
+  .danger-icon-wrapper {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 0.75rem;
+  }
+
+  .delete-dialog-title {
+    font-size: 1.15rem;
+  }
+
+  .delete-dialog-desc {
+    font-size: 0.825rem;
+  }
+
+  .empty-state {
+    padding: 2.75rem 1rem;
+  }
+
+  .empty-state-icon-bg {
+    width: 68px;
+    height: 68px;
+  }
+
+  .empty-state-title {
+    font-size: 1.15rem;
+  }
+
+  .empty-state-desc {
+    font-size: 0.825rem;
+  }
+
+  .empty-state-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .empty-state-actions .btn {
+    width: 100%;
+  }
+}
+
+/* --- Ultra-Compact / Foldable Mobile Devices (Max 360px) --- */
+@media (max-width: 360px) {
+  .app-container {
+    padding: 0 0.5rem 5.5rem 0.5rem;
+  }
+
+  .header-inner {
+    padding: 0.5rem 0.6rem;
+  }
+
+  .brand-title {
+    font-size: 0.95rem;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-card:last-child {
+    grid-column: span 1;
+  }
+
+  .sort-actions-group {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .sort-wrapper {
+    width: 100%;
+  }
+
+  #seedDataBtn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .card-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .card-actions-group {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+/* --- Mobile Landscape Mode (Max Height 550px) --- */
+@media (max-height: 550px) and (orientation: landscape) {
+  .app-header {
+    position: static;
+    margin-top: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .modal-backdrop {
+    align-items: flex-start;
+    padding: 0.5rem;
+  }
+
+  .modal-card {
+    max-height: 94vh;
+  }
+
+  .modal-form {
+    max-height: 55vh;
+  }
+
+  .delete-dialog-body {
+    padding: 1rem;
+  }
+
+  .danger-icon-wrapper {
+    width: 38px;
+    height: 38px;
+    margin-bottom: 0.5rem;
+  }
+}
+
+/* --- Accessibility: Reduced Motion --- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
