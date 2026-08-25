@@ -122,9 +122,6 @@
     // Task List & Header
     currentFilterTitle: document.getElementById('currentFilterTitle'),
     filteredTaskCount: document.getElementById('filteredTaskCount'),
-    batchActionsContainer: document.getElementById('batchActionsContainer'),
-    batchClearCompleted: document.getElementById('batchClearCompleted'),
-    batchDeleteAll: document.getElementById('batchDeleteAll'),
     tasksContainer: document.getElementById('tasksContainer'),
     emptyState: document.getElementById('emptyState'),
     emptyStateTitle: document.getElementById('emptyStateTitle'),
@@ -632,19 +629,6 @@
     };
     DOM.currentFilterTitle.textContent = filterNames[state.currentFilter] || 'Tasks';
 
-    // Show / Hide Batch actions in task list header
-    const completedTasksCount = state.tasks.filter(t => t.completed).length;
-    if (hasAnyTasks) {
-      DOM.batchActionsContainer.style.display = 'flex';
-      if (DOM.batchClearCompleted) {
-        DOM.batchClearCompleted.style.display = completedTasksCount > 0 ? 'inline-flex' : 'none';
-      }
-      if (DOM.batchDeleteAll) {
-        DOM.batchDeleteAll.style.display = 'inline-flex';
-      }
-    } else {
-      DOM.batchActionsContainer.style.display = 'none';
-    }
 
     // Handle Empty States
     if (!hasFilteredTasks) {
@@ -1045,16 +1029,10 @@
 
     // Clear completed button
     DOM.clearCompletedBtn.addEventListener('click', openClearCompletedModal);
-    if (DOM.batchClearCompleted) {
-      DOM.batchClearCompleted.addEventListener('click', openClearCompletedModal);
-    }
 
     // Delete all tasks button
     if (DOM.deleteAllBtn) {
       DOM.deleteAllBtn.addEventListener('click', openDeleteAllModal);
-    }
-    if (DOM.batchDeleteAll) {
-      DOM.batchDeleteAll.addEventListener('click', openDeleteAllModal);
     }
 
     // Demo Data Seed Button
